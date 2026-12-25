@@ -1,0 +1,379 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500&display=swap");
+
+:root {
+  --ink: #12151a;
+  --panel: #1b1f27;
+  --panel-raised: #222733;
+  --border: #2d3340;
+  --text: #e4e7eb;
+  --muted: #8891a0;
+  --amber: #f2a541;
+  --amber-dim: #8a6a33;
+  --good: #4fd1a5;
+  --bad: #f2555a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+  line-height: 1.5;
+}
+
+h1,
+h2 {
+  font-family: "Space Grotesk", sans-serif;
+  margin: 0 0 0.5rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-brand {
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.nav-brand-dot {
+  color: var(--amber);
+}
+
+.nav-logout {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.nav-logout:hover {
+  border-color: var(--amber-dim);
+  color: var(--text);
+}
+
+.page {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 4rem;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.panel-sub {
+  color: var(--muted);
+  max-width: 60ch;
+  margin-bottom: 1.25rem;
+}
+
+.add-domain-form,
+.scan-controls {
+  display: flex;
+  gap: 0.75rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  flex: 1;
+  background: var(--ink);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.9rem;
+}
+
+input:focus {
+  outline: 2px solid var(--amber-dim);
+  outline-offset: 1px;
+}
+
+button {
+  background: var(--amber);
+  color: #1a1304;
+  border: none;
+  padding: 0.6rem 1.1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: "Inter", sans-serif;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+button:hover:not(:disabled) {
+  background: #ffb75c;
+}
+
+.form-error {
+  color: var(--bad);
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.domain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.domain-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem;
+  text-decoration: none;
+  color: var(--text);
+  position: relative;
+}
+
+.domain-card:hover {
+  border-color: var(--amber-dim);
+}
+
+.domain-host {
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 600;
+}
+
+.domain-meta {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.domain-remove {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.75rem;
+  padding: 0.3rem 0.6rem;
+}
+
+.domain-remove:hover {
+  color: var(--bad);
+  border-color: var(--bad);
+}
+
+.empty-state {
+  color: var(--muted);
+}
+
+.back-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.back-link:hover {
+  color: var(--amber);
+}
+
+.latest-scan {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.result-columns {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.result-block ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.finding-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--border);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.82rem;
+}
+
+.finding-list li:last-child {
+  border-bottom: none;
+}
+
+.finding-pass span:last-child {
+  color: var(--good);
+}
+
+.finding-fail span:last-child {
+  color: var(--bad);
+}
+
+.finding-pass-text {
+  color: var(--good);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.85rem;
+}
+
+.gauge {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+}
+
+.gauge svg {
+  transform: rotate(-90deg);
+}
+
+.gauge-track {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 8;
+}
+
+.gauge-fill {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.4s ease;
+}
+
+.gauge-high .gauge-fill {
+  stroke: var(--good);
+}
+
+.gauge-mid .gauge-fill {
+  stroke: var(--amber);
+}
+
+.gauge-low .gauge-fill {
+  stroke: var(--bad);
+}
+
+.gauge-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.gauge-number {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.gauge-unit {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.history-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.history-list li {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.history-score {
+  color: var(--text);
+  font-weight: 600;
+  width: 2.5rem;
+}
+
+.auth-card {
+  max-width: 360px;
+  margin: 3rem auto 0;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 2rem;
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.auth-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.auth-switch {
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.auth-switch a {
+  color: var(--amber);
+}
+
+@media (max-width: 640px) {
+  .latest-scan {
+    flex-direction: column;
+  }
+}
