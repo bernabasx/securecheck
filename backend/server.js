@@ -11,7 +11,12 @@ if (!process.env.JWT_SECRET) {
 }
 
 const app = express();
-app.use(cors());
+
+// FRONTEND_URL restricts which site can call this API in production.
+// Left unset, it allows any origin — fine for local development.
+const allowedOrigin = process.env.FRONTEND_URL || "*";
+app.use(cors({ origin: allowedOrigin }));
+
 app.use(express.json());
 
 app.get("/api/health", (req, res) => res.json({ status: "ok" }));
